@@ -2,21 +2,21 @@
 
 <div align="center">
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-blue.svg)](https://github.com/Q4446/Pmod)
-[![Model Driver](https://img.shields.io/badge/Model%20Driver-CSUNX233%2Fqwen3.8--27b--ninfer-8a2be2.svg)](https://github.com/CSUNX233/qwen3.8-27b-ninfer-5070tilaptop-kvmem-local-agent/tree/main)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-blue.svg)](https://github.com/Q4446/Pmod)
+[![Model Driver](https://img.shields.io/badge/Model%20Driver-CSUNX233%2FSparkle--Qwen27b--Kvmem--ninfer-8a2be2.svg)](https://github.com/CSUNX233/Sparkle-Qwen27b-Kvmem-ninfer)
 [![License](https://img.shields.io/badge/License-Apache%202.0%20%26%20NVIDIA%20CUDA%20EULA-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-orange.svg)](#)
 [![QQ Group](https://img.shields.io/badge/QQ交流群-1128130199-red.svg)](https://qun.qq.com/universal-share/share?ac=1&authKey=O9lTkl%2B56Zf8U%2BMSk3UrLK7HmOIJZlhbfESHPi1PUSo2PBHzH6o003oDOf9UAJFg&busi_data=eyJncm91cENvZGUiOiIxMTI4MTMwMTk5IiwidG9rZW4iOiJ5a1M5T0dmeFBKVDg2bnRYaHJkcFhTYXh5NjJWcUtDdHlpNk1HZWdUT2FqZDJkTUMzci9EUFFPVU55b1ZCL01yIiwidWluIjoiNzg1MDI5NDk3In0%3D&data=qDBRJgG4lwWBURR5AYk5mFRku441wXmLM2AdJqE-E6ZIaL3X6ljAIp2woaaHgY6TQIqsfXnGPEhGUGW5m-KjXw&svctype=4&tempid=h5_group_info)
 
-**Pmod** 是专为大语言模型本地高性能推理、长上下文长程思维及多智能体协同设计的桌面级一体化管理平台与智能对话工作台。
+**Pmod** 是专为大语言模型本地高性能推理、长上下文长程思维、多模态语音协同及多智能体开发设计的桌面级一体化管理平台与智能对话工作台。
 
 </div>
 
 > [!IMPORTANT]
 > **底层模型与驱动支持仓库**：  
 > 本平台核心依赖并无缝驱动以下模型与高性能推理引擎架构仓库：  
-> 🔗 **[https://github.com/CSUNX233/qwen3.8-27b-ninfer-5070tilaptop-kvmem-local-agent/tree/main](https://github.com/CSUNX233/qwen3.8-27b-ninfer-5070tilaptop-kvmem-local-agent/tree/main)**  
-> 该仓库提供了专为 RTX 5070 Ti Laptop 及新一代 GPU 深度调优的 **Ninfer C++ 原生推理引擎**、**KVMem 显存/宿主内存分层调度架构**、**MTP3 投机加速**及 `IQ3_XXS` / `RK4V4` 定制量化制品。
+> 🔗 **[https://github.com/CSUNX233/Sparkle-Qwen27b-Kvmem-ninfer](https://github.com/CSUNX233/Sparkle-Qwen27b-Kvmem-ninfer)**  
+> 该仓库提供了专为 RTX 30 / 40 / 50 系 GPU 深度调优的 **NInfer C++ 原生推理引擎（已同步至 v1.2.0）**、**KVMem 显存/宿主内存分层调度架构**与 **MTP3 投机加速**。
 
 ---
 
@@ -26,24 +26,25 @@
 
 ### 步骤 1：下载本项目安装包并安装
 1. 前往 GitHub 仓库右侧的 [Releases 页面](https://github.com/Q4446/Pmod/releases/latest)；
-2. 下载最新发布安装包 `Pmod-Setup-v1.0.0.exe`（内含完整的 Ninfer 原生推理引擎、CUDA 13 运行时、便携式 Node 环境及 DSH 智能体协同套件）；
-3. 双击 `Pmod-Setup-v1.0.0.exe`，根据向导一键安装至任意磁盘目录，安装完成后直接由桌面快捷方式启动 Pmod。
+2. 下载最新发布安装包（内含 CUDA 13 运行时、FFmpeg 媒体库、便携式 Node.js 环境及 DSH 智能体协同套件，引擎驱动与大模型均可在软件内在线一键下载）；
+3. 双击安装包，根据向导一键安装至任意磁盘目录，安装完成后直接由桌面快捷方式启动 Pmod。
 
 ---
 
-### 步骤 2：根据硬件情况下载适配的模型
-Pmod 默认深度调优并推荐使用 **Huihui Qwen3.8-27B Abliterated · Swift-1.5 GSQ-RCO NInfer** 系列单文件 `.ninfer` 模型容器。
+### 步骤 2：在软件内在线下载模型与对应显卡驱动
+Pmod 已全面接入**国内魔搭高速在线清单 (`download-manifest.json`)**，无需手动寻找海外链接，打开软件的 **「模型」** 页面即可一键下载并自动校验：
 
-- 📖 **模型技术简介与详情**：[Hugging Face README_zh.md](https://huggingface.co/fyb1214/Huihui-Qwen3.8-27B-Abliterated-Swift-1.5-GSQ-RCO-NInfer/blob/main/README_zh.md)
-- 📥 **模型权重文件下载通道**：[Hugging Face 模型文件列表 (Files and versions)](https://huggingface.co/fyb1214/Huihui-Qwen3.8-27B-Abliterated-Swift-1.5-GSQ-RCO-NInfer/tree/main)
+1. **显卡引擎驱动（自动识别硬件架构，支持独立更新）**：
+   - **RTX 50 系 (`Blackwell · sm_120a`)**：`50-ninfer-engine.zip`（已内置官方 `v1.2.0` 引擎支持）
+   - **RTX 40 系 (`Ada Lovelace · sm_89`)**：`40-ninfer-engine.zip`
+   - **RTX 30 系 (`Ampere · sm_86`)**：`30-ninfer-engine.zip`
+2. **推荐大模型权重（`.ninfer` 单文件容器）**：
+   - 📥 **在线下载通道**：[魔搭社区 (ModelScope) 官方仓库](https://www.modelscope.cn/models/fuduji/pmod-gpt-sovits/files)（客户端内直接高速断点续传）
 
-#### 硬件显存匹配与推荐下载对照表：
-| 量化档位 | 对应下载文件名 | 权重大小 | 适配硬件显存要求说明 |
-|:---|:---|:---:|:---|
-| **IQ2_XS** | `Huihui-Qwen3.8-27B-abliterated-Swift-1.5-GSQ-RCO-IQ2_XS-mtp.ninfer` | 8.34 GiB | **8 GB ~ 10 GB 显存**（轻量级显卡、显存较紧张设备） |
-| **IQ2_S** | `Huihui-Qwen3.8-27B-abliterated-Swift-1.5-GSQ-RCO-IQ2_S-mtp.ninfer` | 8.63 GiB | **10 GB ~ 12 GB 显存**（主流 10G/12G 移动端与桌面级显卡） |
-| **IQ3_XXS** ⭐ (黄金推荐) | `Huihui-Qwen3.8-27B-abliterated-Swift-1.5-GSQ-RCO-IQ3_XXS-mtp.ninfer` | 9.94 GiB | **RTX 5070 Ti Laptop (12GB) / 12GB 显卡**（推理速度、长上下文与精度的最佳黄金平衡点） |
-| **IQ3_S** | `Huihui-Qwen3.8-27B-abliterated-Swift-1.5-GSQ-RCO-IQ3_S-mtp.ninfer` | 11.50 GiB | **16 GB 及以上显卡**（RTX 4080 / 4090 / 5080，或启用宿主内存分层卸载） |
+| 量化档位 | 适用显存容量 | 特点说明 |
+|:---|:---|:---|
+| **IQ3_XXS** ⭐ (黄金推荐) | **12 GB 及以上显卡** | 推理速度、长上下文与精度的最佳黄金平衡点 |
+| **IQ2_S** 🎯 (均衡轻量) | **10 GB ~ 12 GB 显存** | 高压缩兼顾语言细节，适合主流 10G/12G 显卡 |
 
 > [!TIP]
 > **什么是 `.ninfer` 单文件容器？**  
@@ -101,11 +102,11 @@ Pmod 默认深度调优并推荐使用 **Huihui Qwen3.8-27B Abliterated · Swift
 
 ## 🌟 核心架构与技术亮点
 
-- **现代高颜值客户端**：基于 Tauri 2.0 (Rust) + Vue 3.5 构建，极低系统资源占用，秒级冷启动；
+- **现代高颜值客户端**：基于 Tauri 2.0 (Rust) + Vue 3.5 构建，极低系统资源占用，支持深浅色主题与 Material Design 3 多套配色；
 - **分层 KV 缓存调度 (KVMem)**：支持 GPU 原生显存与系统宿主内存协同驱动，从容承载 256K 超长上下文长程思维；
 - **双模量化支持**：原生支持 `nvfp4`（NVIDIA Blackwell / Ada 架构 TensorCore 硬件加速）与 `rk4v4`（极低显存占用压缩格式）；
-- **动态硬件自适应嗅探**：自适应读取真实 GPU 显存余量并进行智能推荐，杜绝显存写死；
-- **零维护云端版本更新**：内置国内高可用多镜像源（支持 ghproxy、jsDelivr CDN 毫秒级轮询与超时熔断），支持客户端一键检测正式版。
+- **全动态硬件自适应嗅探**：实时读取本机显卡型号与物理显存容量（支持 8G / 12G / 16G / 24G+ 等各类显卡），自动匹配 RTX 30/40/50 系架构驱动，杜绝写死；
+- **在线动态配置与版本更新**：基于独立的 `download-manifest.json`（模型、30/40/50 驱动、语音包清单）与 `version.json`（应用版本更新），优先直连国内魔搭节点，支持模型、驱动与客户端的一键检查更新与断点续传。
 
 ---
 
@@ -115,7 +116,7 @@ Pmod 默认深度调优并推荐使用 **Huihui Qwen3.8-27B Abliterated · Swift
 Pmod/
 ├── desktop/               # 桌面客户端源码工程 (Tauri 2.0 + Vue 3.5 + TypeScript)
 │   ├── src/               # Vue 3 前端界面源码 (仪表盘、状态机、图表、配置面板)
-│   ├── src-tauri/         # Tauri 2.0 Rust 后端核心 (进程守护、VRAM 探针、遥测总线)
+│   ├── src-tauri/         # Tauri 2.0 Rust 后端核心 (进程守护、VRAM 探针、在线清单与下载器)
 │   ├── package.json       # 前端依赖配置
 │   └── vite.config.ts     # Vite 构建配置
 ├── docs/                  # 项目文档与高清界面截图
@@ -131,9 +132,9 @@ Pmod/
 │   ├── cache_guard.mjs    # Cache Guard 安全代理总线
 │   └── dsh/               # DSH (DeepSeek Harness) 智能体环境与补丁
 ├── config/                # 配置文件
-│   ├── local.json         # 本地实际运行参数 (包含模型路径、端口及显存池分配)
+│   ├── local.json         # 本地实际运行参数 (包含模型路径、端口、显存池及已装版本记录)
 │   ├── example.json       # 标准默认配置模版
-│   └── downloads.json     # 依赖下载哈希与来源清单
+│   └── download-manifest.json # 在线下载资源清单模板 (模型、30/40/50 驱动与语音环境)
 ├── version.json           # 云端版本号与发布更新清单
 ├── scripts/               # 运维与自动化工具
 │   ├── build-inno-installer.ps1  # Inno Setup 一键独立离线安装包编译器
