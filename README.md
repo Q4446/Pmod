@@ -189,6 +189,18 @@ powershell -ExecutionPolicy Bypass -File scripts/build-inno-installer.ps1
 
 ---
 
+## 🔐 Code Signing Policy（代码签名声明）
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **Team Roles (Committers / Reviewers / Approvers)**: The repository maintainers of [`Q4446/Pmod`](https://github.com/Q4446/Pmod).
+- **Build Pipeline**: Official signed Windows binaries are built solely from this public repository on GitHub-hosted runners via [`.github/workflows/release-signpath.yml`](.github/workflows/release-signpath.yml).
+- **Privacy Policy**: Pmod Studio is a local-first AI desktop application. User conversations, local files, knowledge bases, and generated media remain on the local machine and are not transmitted to remote servers unless explicitly configured by the user (e.g., third-party API providers or user-initiated model downloads).
+
+> 本项目官方 Windows 发布版由 [SignPath.io](https://signpath.io/) 提供免费开源代码签名，证书由 [SignPath Foundation](https://signpath.org/) 颁发。所有签名产物均通过 GitHub 托管 Runner 自动构建并可追溯；软件默认本地离线运行，不会在未经用户明确配置的情况下上传本地对话、文件或生成内容。
+
+---
+
 ## 👨‍💻 作者与交流群
 
 - **作者**：复读机

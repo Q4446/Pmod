@@ -1,0 +1,109 @@
+name: Build & Sign Release (SignPath)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Unsigned Windows Binary
+    runs-on: windows-latest
+    outputs:
+      artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: desktop/pnpm-lock.yaml
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+
+      - name: Build frontend
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Build Tauri release binary
+        working-directory: desktop/src-tauri
+        shell: pwsh
+        run: |
+          cargo build --release
+
+      - name: Stage unsigned artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release-unsigned | Out-Null
+          Copy-Item -Path "desktop/src-tauri/target/release/Pmod.exe" -Destination "release-unsigned/Pmod.exe"
+          Copy-Item -Path "LICENSE" -Destination "release-unsigned/LICENSE"
+          Get-FileHash -Path "release-unsigned/Pmod.exe" -Algorithm SHA256 | Format-List
+
+      - name: Upload unsigned artifact
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: pmod-win-x64-unsigned
+          path: release-unsigned
+          if-no-files-found: error
+
+  sign-and-release:
+    name: Sign with SignPath & Publish Release
+    needs: build
+    runs-on: windows-latest
+    if: startsWith(github.ref, 'refs/tags/v') && vars.SIGNPATH_ENABLED == 'true'
+    permissions:
+      contents: write
+
+    steps:
+      - name: Submit signing request to SignPath
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG || 'release-signing' }}
+          github-artifact-id: ${{ needs.build.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-dist
+
+      - name: Verify signed artifacts
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Path "signed-dist" -File
+          if (-not $files -or $files.Count -eq 0) {
+            Write-Error "No signed artifacts found in signed-dist."
+            exit 1
+          }
+          $files | ForEach-Object {
+            $hash = (Get-FileHash -Path $_.FullName -Algorithm SHA256).Hash
+            Write-Host "$($_.Name) | SHA256: $hash"
+          }
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: signed-dist/*
+          generate_release_notes: true
